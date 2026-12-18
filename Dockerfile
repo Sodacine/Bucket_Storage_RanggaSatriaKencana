@@ -10,4 +10,4 @@ RUN mkdir -p /var/www/html/storage \
 
 EXPOSE 80
 
-CMD ["sh", "-c", "PORT=${PORT:-80}; sed -i \"s/Listen 80/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i \"s/:80>/:${PORT}>/\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]
+CMD ["sh", "-c", "P=${PORT:-80}; printf 'Listen %s\n' \"$P\" > /etc/apache2/ports.conf; sed -i \"s/<VirtualHost \\*:[0-9]*>/<VirtualHost *:${P}>/\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]
