@@ -1,4 +1,2 @@
-storage/*
-!storage/.gitkeep
 .DS_Store
 Thumbs.db
